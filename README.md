@@ -55,7 +55,7 @@ Basic flow:
 
 ```mermaid
 flowchart TD
-    User[User / Client] -->|HTTP Request| Nginx[Nginx (Port 80)]
+    User[User / Client] -->|HTTP Request| Nginx[Nginx Port 80]
     Nginx -->|Proxy Pass + Headers| App[Python FastAPI Container]
     
     subgraph "Core Logic"
@@ -63,8 +63,8 @@ flowchart TD
         CrawlerCheck -- Yes (Crawler) --> FallbackPage[Render Fallback HTML Page]
         CrawlerCheck -- No (User) --> GeoCheck{Check Geo IP}
         
-        GeoCheck -- US IP --> EndpointUS[Redirect: Google (US Endpoint)]
-        GeoCheck -- RS IP --> EndpointRS[Redirect: Yandex (RS Endpoint)]
+        GeoCheck -- US IP --> EndpointUS[Redirect: Google US Endpoint]
+        GeoCheck -- RS IP --> EndpointRS[Redirect: Yandex RS Endpoint]
         GeoCheck -- Other --> Fallback[Redirect: Wikipedia]
     end
 ```
@@ -108,7 +108,7 @@ traffic-router/
 2. Build and start:
 
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 
 App entrypoint: `http://localhost:8080`
@@ -186,6 +186,6 @@ Expected: `302 Found` -> `Location: https://en.wikipedia.org`
 3. **Decide response:**
    - If crawler → return `fallback_landing.html`.
    - If normal user:
-     - IP starts with `1.` → redirect to Google.
-     - IP starts with `2.` → redirect to Yandex.
+     - IP starts with `1.` -> redirect to Google.
+     - IP starts with `2.` -> redirect to Yandex.
      - Anything else → redirect to Wikipedia.
